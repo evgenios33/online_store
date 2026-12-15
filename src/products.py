@@ -11,7 +11,10 @@ class Product(BaseProduct, PrintMixin):
         self.name = name
         self.description = description
         self.__price = price
+        # if quantity > 0:
         self.quantity = quantity
+        # else:
+        #     raise ValueError("Товар с нулевым количеством не может быть добавлен.")
         super().__init__()
 
     def __str__(self):

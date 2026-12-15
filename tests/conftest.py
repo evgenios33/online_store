@@ -87,3 +87,12 @@ def grass_2():
         "5 дней",
         "Темно-зеленый",
     )
+
+
+@pytest.fixture
+def category_without_products():
+    return Category(
+        "Пустая категория",
+        "Категория без продуктов",
+        [],
+    )
