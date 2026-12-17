@@ -63,8 +63,9 @@ def test_middle_price(category_1, category_without_products):
 def test_custom_exception(capsys, category_1):
     assert len(category_1.list_products) == 3
 
-    product_add = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 0)
-    category_1.add_product(product_add)
+    added_product = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
+    added_product.quantity = 0
+    category_1.add_product(added_product)
     message = capsys.readouterr()
     assert (
         message.out.strip().split("\n")[-2]
@@ -74,8 +75,8 @@ def test_custom_exception(capsys, category_1):
         message.out.strip().split("\n")[-1] == "Обработка добавления товара завершена."
     )
 
-    product_add = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
-    category_1.add_product(product_add)
+    added_product = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
+    category_1.add_product(added_product)
     message = capsys.readouterr()
     assert message.out.strip().split("\n")[-2] == "Товар успешно добавлен."
     assert (

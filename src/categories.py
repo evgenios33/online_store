@@ -20,22 +20,20 @@ class Category(BaseCategory):
         return f"{self.name}, количество продуктов: {product_count} шт.\n"
 
     def add_product(self, product: Product) -> None:
-        if isinstance(product, Product):
-            try:
-                if product.quantity == 0:
-                    raise ZeroQuantityError(
-                        "Нельзя добавить товар с нулевым количеством."
-                    )
-            except ZeroQuantityError as e:
-                print(str(e))
-            else:
-                self.__products.append(product)
-                Category.product_count += 1
-                print("Товар успешно добавлен.")
-            finally:
-                print("Обработка добавления товара завершена.")
+        if not isinstance(product, Product):
+            raise TypeError("Можно добавлять только объекты класса Product.")
+
+        try:
+            if product.quantity == 0:
+                raise ZeroQuantityError("Нельзя добавить товар с нулевым количеством.")
+        except ZeroQuantityError as e:
+            print(e)
         else:
-            raise TypeError
+            self.__products.append(product)
+            Category.product_count += 1
+            print("Товар успешно добавлен.")
+        finally:
+            print("Обработка добавления товара завершена.")
 
     @property
     def list_products(self) -> list[Product]:

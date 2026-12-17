@@ -1,4 +1,5 @@
 from src.base_category import BaseCategory
+from src.exceptions import ZeroQuantityError
 from src.products import Product
 
 
@@ -10,13 +11,22 @@ class Order(BaseCategory):
     def __init__(self, product, quantity):
         if not isinstance(product, Product):
             raise TypeError("В заказе может быть только один объект класса Product")
-        if quantity <= 0:
-            raise ValueError("Количество товара должно быть больше нуля")
 
-        super().__init__(name=product.name, description=product.description)
-        self.product = product
-        self.quantity = quantity
-        self.total_price = product.price * quantity
+        try:
+            if product.quantity == 0 or quantity == 0:
+                raise ZeroQuantityError(
+                    "Нельзя создать заказ с нулевым количеством товара."
+                )
+        except ZeroQuantityError as e:
+            print(e)
+        else:
+            super().__init__(name=product.name, description=product.description)
+            self.product = product
+            self.quantity = quantity
+            self.total_price = product.price * quantity
+            print("Заказ успешно создан.")
+        finally:
+            print("Обработка создания заказа завершена.")
 
     def __str__(self) -> str:
         return (
