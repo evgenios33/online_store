@@ -1,6 +1,7 @@
 import pytest
 
 from src.categories import Category
+from src.orders import Order
 from src.product_iterator import ProductIterator
 from src.products import LawnGrass, Product, Smartphone
 
@@ -95,4 +96,20 @@ def category_without_products():
         "Пустая категория",
         "Категория без продуктов",
         [],
+    )
+
+
+@pytest.fixture
+def order_1(product_1):
+    return Order(
+        product_1,
+        2,
+    )
+
+
+@pytest.fixture
+def invalid_order(product_1, product_2):
+    return Order(
+        [product_1, product_2],
+        2,
     )
